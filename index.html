@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irene Pingkian portfolio</title>
+<meta name="description" content="Irene Pingkian, Operations and Digital Marketing Virtual Assistant. SEO and Google Business Profile, lead generation, appointment setting, business operations and administrative support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f2e7,#1c241c);
+--cream:light-dark(#efe7d4,#242e24);
+--card:light-dark(#fffdf7,#2a352a);
+--sage:light-dark(#a7b89a,#5d7152);
+--sage2:light-dark(#dfe6d5,#323f30);
+--deep:light-dark(#3f5238,#cfdcc2);
+--ink:light-dark(#2b3326,#f1ebdc);
+--soft:light-dark(#5b6652,#c2c9b6);
+--rose:light-dark(#6f8a62,#a9bd99);
+--line:light-dark(#d9d1bd,#3b4838);
+--band:light-dark(#4e6445,#141a14);
+--bandink:#f7f2e7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;color:var(--deep);margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4.2vw,46px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{position:relative;padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,18px)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.kicker{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--rose);font-size:20px;margin-bottom:.3em}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);max-width:none}
+.logo{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;color:var(--deep);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo .mono{width:34px;height:34px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:14px;font-family:"DM Sans",sans-serif;font-weight:700}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:99px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--sage2);color:var(--deep)}
+nav a.cta{background:var(--deep);color:var(--bg)}
+@media(max-width:860px){header .wrap{flex-direction:column;align-items:stretch;gap:4px;padding-block:8px}.logo{justify-content:center}nav{justify-content:flex-start}}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hero{background:linear-gradient(180deg,var(--bg),var(--cream));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1 span{display:block;font-size:.42em;font-weight:400;font-style:italic;color:var(--soft);margin-top:.5em;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.tags li{background:var(--sage2);color:var(--deep);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--deep);color:var(--bg);border:2px solid var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep)}
+.btn:hover{filter:brightness(1.08)}
+.where{margin-top:26px;font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.where i{width:8px;height:8px;border-radius:50%;background:#6aa35a;display:inline-block}
+.portrait{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:4/5}
+.portrait .blob{position:absolute;inset:6% -6% -4% 6%;background:var(--sage);border-radius:220px 220px 28px 28px}
+.portrait .frame{position:absolute;inset:0 6% 4% -2%;border-radius:200px 200px 24px 24px;overflow:hidden;border:8px solid var(--card);box-shadow:0 24px 50px -24px rgba(40,55,35,.45);background:#fff}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.badge{position:absolute;right:-4%;bottom:10%;background:var(--card);color:var(--deep);border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px -16px rgba(40,55,35,.5);font-size:14px;line-height:1.3;max-width:62%}
+.badge b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(78%,340px);margin-bottom:12px}.badge{bottom:2%;right:-8%;padding:8px 12px;font-size:13px}.badge b{font-size:15px}}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px)}
+.quote{background:var(--sage2);border-radius:28px;padding:clamp(24px,3vw,40px);align-self:start;position:relative}
+.quote p{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,2.2vw,26px);line-height:1.35;color:var(--deep);margin:0}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.div{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--sage);padding:0 18px}
+.div::before,.div::after{content:"";height:1px;flex:1;max-width:260px;background:var(--line)}
+.div i{width:10px;height:10px;border-radius:50%;background:var(--sage)}
+.services{background:var(--cream)}
+.head{text-align:center;margin:0 auto clamp(32px,4vw,52px);max-width:680px}
+.head p{margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.svc{background:var(--card);border-radius:24px;padding:28px 26px 24px;border:1px solid var(--line);position:relative;overflow:hidden}
+.svc .ic{width:52px;height:52px;border-radius:16px;background:var(--sage2);display:grid;place-items:center;margin-bottom:16px;color:var(--deep)}
+.svc .ic svg{width:26px;height:26px}
+.svc ul{margin:0;padding:0;list-style:none}
+.svc li{padding:6px 0 6px 26px;position:relative;color:var(--soft);font-size:15.5px;border-top:1px dashed var(--line)}
+.svc li:first-child{border-top:0}
+.svc li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.skills .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.skills .wrap{grid-template-columns:minmax(0,1fr)}}
+.area{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.area b{font-family:Fraunces,Georgia,serif;font-size:18px;color:var(--deep);font-weight:600}
+.area span{color:var(--soft)}
+@media(max-width:480px){.area{grid-template-columns:minmax(0,1fr)}}
+.strengths{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.strengths li{display:flex;gap:12px;align-items:flex-start}
+.strengths svg{flex:none;width:22px;height:22px;margin-top:2px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:8px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.tool .lg{width:56px;height:56px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:6px;overflow:hidden}
+.tool .lg img{width:34px;height:34px;object-fit:contain}
+.tool .lg.fill img{width:100%;height:100%;object-fit:cover}
+.tool b{font-size:16.5px;color:var(--ink)}
+.tool small{color:var(--soft);font-size:14px;line-height:1.45}
+.exp{background:var(--band);color:var(--bandink)}
+.exp h2,.exp h3{color:var(--bandink)}
+.exp .kicker{color:#c3d3b2}
+.exp .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.exp .wrap{grid-template-columns:minmax(0,1fr)}}
+.job{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:clamp(22px,3vw,36px)}
+.job .meta{color:#d5dfcb;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px}
+.job .meta span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;font-size:14px}
+.job ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 24px}
+.job li{padding-left:22px;position:relative;color:#eef2e8}
+.job li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:#c3d3b2}
+.exp .lead{color:#dbe3d2}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.proj .top{height:120px;background:var(--sage2);position:relative;display:flex;align-items:flex-end;padding:16px 22px;overflow:hidden}
+.proj .top span{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--deep);background:var(--card);border-radius:99px;padding:3px 12px;position:relative}
+.proj .body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.proj ul{margin:0 0 14px;padding-left:18px;color:var(--soft);font-size:15px}
+.proj li::marker{color:var(--sage)}
+.proj .soon{margin-top:auto;font-size:13.5px;color:var(--rose);font-style:italic}
+.why{background:var(--cream)}
+.why .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.w{text-align:center;padding:10px 8px}
+.w .ring{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--deep)}
+.w .ring svg{width:38px;height:38px}
+.w p{color:var(--soft);font-size:15.5px;margin-inline:auto}
+.contact{overflow:hidden}
+.card{max-width:980px;margin:0 auto;background:var(--sage2);border-radius:36px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);position:relative;overflow:hidden}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
+.card dl{margin:0;display:grid;gap:12px;align-content:start;background:var(--card);border-radius:24px;padding:22px 24px;position:relative;z-index:1}
+.card dt{font-size:13.5px;color:var(--soft)}
+.card dd{margin:0 0 4px;font-weight:600;color:var(--deep);overflow-wrap:anywhere}
+.card dd.todo{font-weight:400;font-style:italic;color:var(--rose)}
+.open{display:inline-flex;gap:8px;align-items:center;background:var(--deep);color:var(--bg);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-top:6px}
+footer{background:var(--band);color:#dbe3d2;text-align:center;padding:36px 18px;font-size:14px}
+footer b{font-family:Fraunces,Georgia,serif;font-size:20px;color:#f7f2e7;display:block;margin-bottom:4px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><span class="mono">IP</span>Irene Pingkian</a>
+    <nav aria-label="Main">
+      <a href="#about">About me</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills &amp; tools</a>
+      <a href="#experience">Experience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="band hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Hello, I'm Irene</p>
+      <h1>Operations &amp; Digital Marketing Virtual Assistant
+        <span>I help businesses stay organized, improve their online presence, generate leads, and manage daily operations so business owners can focus on growth.</span></h1>
+      <ul class="tags">
+        <li>SEO &amp; Google Business Profile</li><li>Lead generation</li><li>Appointment setting</li>
+        <li>Business operations</li><li>Administrative support</li><li>Social media</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="#contact">Let's work together</a>
+        <a class="btn ghost" href="#services">View services</a>
+      </div>
+      <p class="where"><i></i> Remote professional based in the Philippines</p>
+    </div>
+    <div class="portrait">
+      <div class="blob"></div>
+      <div class="frame"><img src="irene.jpg" alt="Portrait of Irene Pingkian" width="400" height="514"></div>
+      <div class="badge"><b>Business Operations</b>+ Digital Marketing support</div>
+    </div>
+  </div>
+</section>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="quote">
+      <p>“A successful business needs more than an online presence. It needs organized systems, consistent communication, effective processes, and dependable support.”</p>
+    </div>
+    <div>
+      <p class="kicker">About me</p>
+      <h2>Dependable support behind the scenes and in front of your customers</h2>
+      <p>Hello! I'm Irene, a Virtual Assistant specializing in Business Operations, Administrative Support, and Digital Marketing. I support businesses with daily operations, organized workflows, online visibility, and customer communication.</p>
+      <p>My experience includes supporting a Canadian business, where I handled administrative responsibilities, scheduling, payroll, invoicing, customer communication, appointment setting, lead generation, and social media management.</p>
+      <p>I also support businesses with Google Business Profile management and optimization, SEO-related tasks, review management, business updates, photo uploads, and service and product listings.</p>
+      <p>My goal is to reduce your workload and contribute to business growth through professionalism, dedication, and attention to detail.</p>
+    </div>
+  </div>
+</section>
+<div class="div" aria-hidden="true"><i></i></div>
+<section class="band services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Services I offer</p>
+      <h2>Support across the whole business</h2>
+      <p class="lead">From the inbox to the Google profile, here is how I can take work off your plate.</p>
+    </div>
+    <div class="grid" id="svcs"></div>
+  </div>
+</section>
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Skills &amp; expertise</p>
+      <h2>What I bring to your team</h2>
+      <div id="areas"></div>
+      <h3 style="margin-top:32px">Professional strengths</h3>
+      <ul class="strengths" id="strengths"></ul>
+    </div>
+    <div>
+      <p class="kicker">Tools &amp; software</p>
+      <h2>Platforms I work with</h2>
+      <p class="lead">Comfortable in the tools businesses already use, and quick to learn new systems.</p>
+      <div class="tools" id="tools"></div>
+    </div>
+  </div>
+</section>
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Work experience</p>
+      <h2>Keeping a Canadian business running smoothly</h2>
+      <p class="lead">Hands-on experience across operations, customer communication and marketing for a growing business, fully remote.</p>
+    </div>
+    <article class="job">
+      <h3>Virtual Assistant, Business Operations &amp; Management</h3>
+      <div class="meta"><span>Canadian business</span><span>Remote</span></div>
+      <ul id="duties"></ul>
+    </article>
+  </div>
+</section>
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Portfolio &amp; work samples</p>
+      <h2>A look at the work</h2>
+      <p class="lead">Samples use fictional or anonymized data to protect client confidentiality.</p>
+    </div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+<section class="band why" id="why">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Why work with me?</p>
+      <h2>Someone you can trust with your business</h2>
+      <p class="lead">Hiring a Virtual Assistant is not just about delegating tasks. It's about finding someone you can trust to support your business and become a reliable part of your team.</p>
+    </div>
+    <div class="grid" id="whys"></div>
+  </div>
+</section>
+<section class="band contact" id="contact">
+  <div class="card">
+    <div>
+      <p class="kicker">Contact me</p>
+      <h2>Let's work together!</h2>
+      <p>Looking for someone who can help manage your business operations, strengthen your online presence, and support your business growth? I'd love to hear about your business and how I can contribute to your team.</p>
+      <span class="open">Open to remote opportunities</span>
+    </div>
+    <dl>
+      <dt>Name</dt><dd>Irene Pingkian</dd>
+      <dt>Role</dt><dd>Virtual Assistant, Operations &amp; Digital Marketing</dd>
+      <dt>Email</dt><dd class="todo">Professional email coming soon</dd>
+      <dt>LinkedIn</dt><dd class="todo">LinkedIn profile coming soon</dd>
+      <dt>Location</dt><dd>Philippines</dd>
+      <dt>Availability</dt><dd class="todo">Working hours coming soon</dd>
+    </dl>
+  </div>
+</section>
+</main>
+<footer>
+  <b>Irene Pingkian</b>
+  Operations &amp; Digital Marketing Virtual Assistant · Philippines
+</footer>
+<script>
+{
+const icons={
+ admin:'<path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ ops:'<path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0-5v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ seo:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z M12 7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ lead:'<path d="M3 5h18l-7 8v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ social:'<path d="M12 20s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.2 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ cs:'<path d="M4 5h16v10H9l-5 4z M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+const svc=[
+ ['admin','Administrative support',['Email and inbox management','Data entry and spreadsheet management','Documentation and file organization','Calendar and schedule management','Appointment coordination','Daily administrative tasks']],
+ ['ops','Business & operations management',['Daily operations assistance','Team scheduling and coordination','Payroll preparation and tracking','Invoicing and payment tracking','Workflow organization','Operational follow-ups']],
+ ['seo','SEO & Google Business Profile',['Google Business Profile optimization','Business information updates','Local SEO support','Google review monitoring and responses','Product and service listings','Business photo uploads and profile updates']],
+ ['lead','Lead generation & appointment setting',['Prospect research and lead list building','Contact database management','Realtor and property manager research','Business outreach','Cold calling and follow-ups','Appointment scheduling']],
+ ['social','Social media management',['Social media content planning','Facebook and Instagram management','Content scheduling','Business updates and promotions','Customer engagement','Social media account maintenance']],
+ ['cs','Customer service & communication',['Customer inquiries','Email and phone communication','Appointment confirmations','Customer follow-ups','Complaint handling','Professional client communication']]
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('svcs').innerHTML=svc.map(([k,t,l])=>`<article class="svc"><div class="ic"><svg viewBox="0 0 24 24">${icons[k]}</svg></div><h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+const areas=[['Operations','Workflow coordination, team scheduling, payroll, invoicing'],['Administration','Data entry, documentation, calendar management'],['Marketing','Local SEO, Google Business Profile optimization, social media'],['Lead generation','Prospecting, research, database building'],['Communication','Customer service, cold calling, follow-ups'],['Organization','Time management, task tracking, attention to detail']];
+document.getElementById('areas').innerHTML=areas.map(([a,b])=>`<div class="area"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+const str=['Strong organizational and coordination skills','Reliable and committed to assigned responsibilities','Professional customer communication','Adaptable to different business systems and processes','Detail-oriented, using notes and task tracking to stay organized','Able to work independently and collaborate with a team'];
+document.getElementById('strengths').innerHTML=str.map(s=>`<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="var(--sage2)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(s)}</span></li>`).join('');
+const tools=[
+ ['Google Workspace','google-workspace.svg','Gmail, Docs, Sheets, Drive and real-time collaboration with clients and teams.'],
+ ['Google Calendar','google-calendar.svg','Scheduling, reminders and appointment coordination.'],
+ ['GoHighLevel','gohighlevel.png','CRM and workflow management: pipelines, follow-ups and appointments.',1],
+ ['Microsoft Excel','excel.svg','Spreadsheets, tracking sheets and business records.'],
+ ['D7 Lead Finder','d7-lead-finder.png','Business prospect research and building lead lists.'],
+ ['RocketReach','rocketreach.png','Finding verified contact details for outreach.',1],
+ ['Explee','explee.png','Outreach campaign support.',1],
+ ['Google Business Profile','google-business-profile.svg','Managing and optimizing local business profiles, reviews and posts.']
+];
+document.getElementById('tools').innerHTML=tools.map(([n,f,u,fill])=>`<div class="tool"><span class="lg${fill?' fill':''}"><img src="logo-${f}" alt="${esc(n)} logo" width="34" height="34" loading="lazy"></span><b>${esc(n)}</b><small>${esc(u)}</small></div>`).join('');
+const duties=['Assisted with daily business operations and administrative tasks','Coordinated schedules and appointments','Supported payroll and invoicing processes','Managed customer communications and follow-ups','Conducted lead generation and business prospect research','Supported social media and online business presence','Assisted with Google Business Profile management and optimization','Helped organize workflows and maintain business records'];
+document.getElementById('duties').innerHTML=duties.map(d=>`<li>${esc(d)}</li>`).join('');
+const projects=[
+ ['Google Business Profile management',['Business profile optimization examples','Sample Google updates and posts','Review response samples','Product and service listings','Business photos and updates']],
+ ['Lead generation & prospect research',['Sample lead database','Business contact research','Realtor and property manager prospect lists','Lead categorization and tracking','Follow-up tracking spreadsheet']],
+ ['Operations & payroll management',['Sample employee scheduling sheet','Payroll tracking template','Invoice monitoring sheet','Daily task checklist','Operations tracker']],
+ ['Social media management',['Sample Instagram and Facebook posts','Monthly content calendar','Promotional content','Caption writing','Content scheduling plan']],
+ ['CRM & appointment setting',['Sample CRM pipeline','Appointment tracking','Customer follow-up templates','Lead status monitoring','Communication workflow']],
+ ['Customer service & communication',['Sample customer inquiry responses','Appointment confirmation messages','Follow-up email templates','Complaint-handling examples','Customer communication workflows']]
+];
+document.getElementById('projects').innerHTML=projects.map(([t,l],i)=>`<article class="proj"><div class="top"><span>Project ${i+1}</span></div><div class="body"><h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="soon">Work samples coming soon</p></div></article>`).join('');
+const why=[
+ ['Reliability','I take ownership of my responsibilities and understand the importance of deadlines.','<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+ ['Adaptability','I can adjust to different business processes, tools, and working environments.','<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ['Versatility','I can support different areas of a business, from administration to operations and digital marketing.','<path d="M12 3l8 4.5-8 4.5-8-4.5z M4 12l8 4.5 8-4.5 M4 16.5 12 21l8-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+ ['Communication','I value transparency, professionalism, and consistent communication.','<path d="M4 5h12v8H8l-4 3z M10 16h6l4 3v-9h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+ ['Commitment','I care about the quality of my work and the success of the businesses I support.','<path d="M12 21C12 21 4 14 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 12-8 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>']
+];
+document.getElementById('whys').innerHTML=why.map(([t,d,ic])=>`<div class="w"><div class="ring"><svg viewBox="0 0 24 24">${ic}</svg></div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
