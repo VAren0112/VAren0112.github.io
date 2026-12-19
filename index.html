@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,11 +132,58 @@ nav a.cta{background:var(--deep);color:var(--bg)}
 .card dd{margin:0 0 4px;font-weight:600;color:var(--deep);overflow-wrap:anywhere}
 .card dd.todo{font-weight:400;font-style:italic;color:var(--rose)}
 .open{display:inline-flex;gap:8px;align-items:center;background:var(--deep);color:var(--bg);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-top:6px}
+/* ===== motion ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;background:var(--rose);transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+@keyframes up-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes left-in{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes right-in{from{opacity:0;transform:translateX(70px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes focus-in{from{opacity:0;filter:blur(12px);letter-spacing:.08em}to{opacity:1;filter:none;letter-spacing:normal}}
+@keyframes rise-3d{0%{opacity:0;transform:perspective(900px) rotateX(55deg) translateY(50px) scale(.94)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes flip-in{0%{opacity:0;transform:perspective(700px) rotateY(-70deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ring-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sage) 70%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes shine{0%,55%{transform:translateX(-120%) skewX(-20deg)}85%,100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes spin-y{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes blob-morph{0%,100%{border-radius:220px 220px 28px 28px;transform:rotate(0)}50%{border-radius:180px 240px 40px 24px;transform:rotate(-2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(106,163,90,.6)}70%{box-shadow:0 0 0 8px rgba(106,163,90,0)}}
+@media(prefers-reduced-motion:no-preference){
+ .js .anim:not(.play) :is(.m-up,.m-left,.m-right,.m-focus,.m-rise,.m-flip,.m-pop){opacity:0}
+ .anim.play .m-up{animation:up-in .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.1s + .05s)}
+ .anim.play .m-left{animation:left-in .7s ease-out both;animation-delay:calc(var(--i,0)*.12s + .05s)}
+ .anim.play .m-right{animation:right-in .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.12s + .2s)}
+ .anim.play .m-focus{animation:focus-in 1s ease-out both;animation-delay:calc(var(--i,0)*.12s)}
+ .anim.play .m-rise{animation:rise-3d .9s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i,0)*.09s + .1s);transform-origin:50% 100%}
+ .anim.play .m-flip{animation:flip-in .8s cubic-bezier(.2,.8,.25,1.1) both;animation-delay:calc(var(--i,0)*.07s + .1s);transform-origin:0 50%}
+ .anim.play .m-pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0)*.12s + .2s)}
+ .anim.play .badge.m-pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) .6s both,bob 4s ease-in-out 1.4s infinite}
+ .anim.play .w .ring{animation:ring-pulse 1.6s ease-out calc(var(--i,0)*.12s + .7s) 2}
+ .portrait .blob{animation:blob-morph 9s ease-in-out infinite}
+ .badge{animation:bob 4s ease-in-out infinite}
+ .where i{animation:blink 2s ease-out infinite}
+ .tool .lg{position:relative;animation:float 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.45s)}
+ .tool .lg::after{content:"";position:absolute;inset:-10% auto -10% 0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 4.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s);pointer-events:none}
+ .tool:hover .lg img{animation:spin-y .8s ease-out}
+ .tool,.svc,.proj,.w .ring,.btn,.job li{transition:translate .25s,box-shadow .25s,border-color .25s,background .25s}
+ .tool:hover,.proj:hover{translate:0 -4px;box-shadow:0 18px 34px -20px rgba(40,55,35,.5);border-color:var(--sage)}
+ .btn:hover{translate:0 -2px}
+ .w:hover .ring{background:var(--sage2);translate:0 -4px}
+ .job li:hover{translate:6px 0}
+ .tilt{position:relative;transform-style:preserve-3d;transition:rotate .25s ease-out,translate .25s,box-shadow .25s,border-color .25s}
+ .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 60%);opacity:0;transition:opacity .25s}
+ .tilt.on{box-shadow:0 24px 40px -24px rgba(40,55,35,.55);border-color:var(--sage)}
+ .tilt.on::after{opacity:1}
+ .svc li{transition:padding-left .2s,color .2s}.svc li:hover{padding-left:32px;color:var(--deep)}
+}
+
+
 footer{background:var(--band);color:#dbe3d2;text-align:center;padding:36px 18px;font-size:14px}
 footer b{font-family:Fraunces,Georgia,serif;font-size:20px;color:#f7f2e7;display:block;margin-bottom:4px;font-weight:600}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header>
   <div class="wrap">
     <a class="logo" href="#home"><span class="mono">IP</span>Irene Pingkian</a>
@@ -306,7 +353,9 @@ const tools=[
  ['D7 Lead Finder','d7-lead-finder.png','Business prospect research and building lead lists.'],
  ['RocketReach','rocketreach.png','Finding verified contact details for outreach.',1],
  ['Explee','explee.png','Outreach campaign support.',1],
- ['Google Business Profile','google-business-profile.svg','Managing and optimizing local business profiles, reviews and posts.']
+ ['Google Business Profile','google-business-profile.svg','Managing and optimizing local business profiles, reviews and posts.'],
+ ['Trello','trello.svg','Boards, lists and cards to organize tasks, track progress and keep projects on schedule.',1],
+ ['Autopilot','autopilot.svg','Marketing automation: customer journeys, automated emails and follow-ups.']
 ];
 document.getElementById('tools').innerHTML=tools.map(([n,f,u,fill])=>`<div class="tool"><span class="lg${fill?' fill':''}"><img src="logo-${f}" alt="${esc(n)} logo" width="34" height="34" loading="lazy"></span><b>${esc(n)}</b><small>${esc(u)}</small></div>`).join('');
 const duties=['Assisted with daily business operations and administrative tasks','Coordinated schedules and appointments','Supported payroll and invoicing processes','Managed customer communications and follow-ups','Conducted lead generation and business prospect research','Supported social media and online business presence','Assisted with Google Business Profile management and optimization','Helped organize workflows and maintain business records'];
@@ -329,6 +378,51 @@ const why=[
 ];
 document.getElementById('whys').innerHTML=why.map(([t,d,ic])=>`<div class="w"><div class="ring"><svg viewBox="0 0 24 24">${ic}</svg></div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 }
+</script>
+
+<script>
+// Motion: tag elements, replay entrance animations whenever a section comes back into view
+(function(){
+ const tag=(sel,cls,stagger)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add(cls);if(stagger)el.style.setProperty('--i',i)});
+ document.querySelectorAll('section.band').forEach(s=>s.classList.add('anim'));
+ const each=(sec,sel,cls)=>document.querySelectorAll(sec).forEach(S=>S.querySelectorAll(sel).forEach((el,i)=>{el.classList.add(cls);el.style.setProperty('--i',i)}));
+ each('.hero','.kicker,h1,.tags li,.btns,.where','m-left');
+ tag('.portrait','m-right');tag('.badge','m-pop');
+ each('section.band:not(.hero)','.kicker','m-up');
+ each('section.band:not(.hero)','h2','m-focus');
+ each('section.band:not(.hero)','.lead','m-up');
+ each('.about','.quote','m-flip');each('.about','.wrap > div:last-child p','m-up');
+ each('#svcs','.svc','m-rise');each('#projects','.proj','m-rise');
+ each('#areas','.area','m-left');each('#strengths','li','m-left');
+ each('#tools','.tool','m-flip');
+ document.querySelectorAll('#tools .lg').forEach((el,i)=>el.style.setProperty('--i',i));
+ each('.exp','.job','m-right');each('#duties','li','m-up');
+ each('#whys','.w','m-pop');
+ each('.contact','.card > div,.card dl','m-rise');
+ const secs=document.querySelectorAll('.anim');
+ if(!('IntersectionObserver' in window)){secs.forEach(s=>s.classList.add('play'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)e.target.classList.remove('play');
+  else if(e.intersectionRatio>=.2||e.intersectionRect.height>=innerHeight*.25)e.target.classList.add('play');
+ }),{threshold:[0,.1,.2]});
+ secs.forEach(s=>io.observe(s));
+ // scroll progress bar
+ const bar=document.querySelector('.progress');let tk=false;
+ const upd=()=>{tk=false;const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--sp',h>0?(scrollY/h).toFixed(4):0)};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ // 3D tilt with glare on cards (mouse only)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelectorAll('.svc,.proj,.quote,.job').forEach(el=>{
+  el.classList.add('tilt');
+  el.addEventListener('pointermove',e=>{
+   if(e.pointerType!=='mouse')return;
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   el.classList.add('on');el.style.rotate=`${-y} ${x} 0 ${(Math.hypot(x,y)*12).toFixed(1)}deg`;
+   el.style.setProperty('--gx',(x+.5)*100+'%');el.style.setProperty('--gy',(y+.5)*100+'%');
+  });
+  el.addEventListener('pointerleave',()=>{el.classList.remove('on');el.style.rotate=''});
+ });
+})();
 </script>
 </body>
 </html>
